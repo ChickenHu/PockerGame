@@ -1,5 +1,6 @@
 #pragma once
 #include <cstdint>
+#include <random>
 #include <vector>
 #include <string>
 
@@ -31,16 +32,11 @@ using PockerCard = struct {
   // 当suit为BigJocker或者SmallJocker时，number没有意义
 };
 
-extern int random(int limit);
-extern void InitCards();
-extern void ShuffleCards();
-extern void DrawCards();
-extern int32_t GetDeckCount();
-extern const std::vector<PockerCard> &GetHandCards();
-extern void ClearHandCards();
+void InitCards(std::vector<PockerCard>& deck);
+void ShuffleCards(std::vector<PockerCard>& deck, std::mt19937& rng);
+void DrawCards(std::vector<PockerCard>& deck, std::vector<PockerCard>& handCards);
 extern std::string GetString(Suits suit);
 extern std::string GetString(int number);
 extern std::string GetString(CardsStruct cardType);
 extern std::string GetCard(PockerCard const &card);
 extern CardsStruct AnalyzeCards(std::vector<PockerCard> cards);
-extern const char *String2Char(std::string &str);
